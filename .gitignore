@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+*token*
+data/
+
+# Raw evidence stays local; publish the sanitized copy (scripts/sanitize_evidence.py)
+evidence/logs/
+
+# Private: the full failover report and its generator are kept out of the public repo
+failover-report.pdf
+make_failover_pdf.py
+*.pdf

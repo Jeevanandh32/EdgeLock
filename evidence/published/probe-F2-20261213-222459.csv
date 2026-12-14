@@ -1,0 +1,123 @@
+time_iso,epoch,status,ms,colo,result
+2026-12-13T22:24:59.296,1797218699.297,200,109.5,BOS,ok
+2026-12-13T22:24:59.801,1797218699.802,200,82.0,BOS,ok
+2026-12-13T22:25:00.306,1797218700.307,200,65.7,BOS,ok
+2026-12-13T22:25:00.807,1797218700.807,200,63.5,BOS,ok
+2026-12-13T22:25:01.312,1797218701.312,200,51.2,BOS,ok
+2026-12-13T22:25:01.817,1797218701.817,200,256.9,BOS,ok
+2026-12-13T22:25:02.322,1797218702.322,200,48.0,BOS,ok
+2026-12-13T22:25:02.827,1797218702.827,200,61.9,BOS,ok
+2026-12-13T22:25:03.330,1797218703.33,200,54.8,BOS,ok
+2026-12-13T22:25:03.835,1797218703.835,200,69.5,BOS,ok
+2026-12-13T22:25:04.338,1797218704.338,200,71.4,BOS,ok
+2026-12-13T22:25:04.843,1797218704.843,200,54.9,BOS,ok
+2026-12-13T22:25:05.348,1797218705.348,200,58.1,BOS,ok
+2026-12-13T22:25:05.850,1797218705.85,200,54.6,BOS,ok
+2026-12-13T22:25:06.355,1797218706.355,200,52.2,BOS,ok
+2026-12-13T22:25:06.860,1797218706.86,200,52.1,BOS,ok
+2026-12-13T22:25:07.360,1797218707.361,200,68.5,BOS,ok
+2026-12-13T22:25:07.865,1797218707.866,200,58.5,BOS,ok
+2026-12-13T22:25:08.370,1797218708.371,200,56.9,BOS,ok
+2026-12-13T22:25:08.876,1797218708.876,200,55.6,BOS,ok
+2026-12-13T22:25:09.379,1797218709.379,502,83.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:09.880,1797218709.881,502,56.2,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:10.385,1797218710.386,502,56.4,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:10.890,1797218710.891,502,66.9,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:11.395,1797218711.396,502,60.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:11.900,1797218711.901,502,54.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:12.405,1797218712.406,502,55.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:12.910,1797218712.911,502,62.9,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:13.413,1797218713.414,502,61.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:13.918,1797218713.919,502,57.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:14.423,1797218714.424,502,54.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:14.929,1797218714.929,502,57.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:15.433,1797218715.434,502,62.7,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:15.938,1797218715.939,502,62.1,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:16.443,1797218716.444,502,49.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:16.947,1797218716.947,502,62.5,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:17.451,1797218717.451,502,54.4,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:17.956,1797218717.956,502,64.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:18.461,1797218718.461,502,57.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:18.966,1797218718.966,502,57.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:19.466,1797218719.467,502,55.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:19.971,1797218719.972,502,62.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:20.476,1797218720.477,502,44.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:20.980,1797218720.981,502,49.1,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:21.485,1797218721.486,502,52.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:21.990,1797218721.991,502,47.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:22.493,1797218722.494,502,62.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:22.997,1797218722.998,502,84.2,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:23.502,1797218723.503,502,56.5,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:24.005,1797218724.005,502,46.5,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:24.510,1797218724.51,502,46.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:25.015,1797218725.015,502,54.1,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:25.520,1797218725.52,502,55.1,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:26.025,1797218726.026,502,50.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:26.530,1797218726.531,502,57.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:27.035,1797218727.036,502,56.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:27.536,1797218727.536,502,70.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:28.041,1797218728.041,502,73.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:28.546,1797218728.547,502,56.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:29.050,1797218729.05,502,40.4,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:29.555,1797218729.555,502,57.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:30.060,1797218730.06,502,58.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:30.562,1797218730.563,502,51.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:31.067,1797218731.068,502,43.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:31.572,1797218731.573,502,47.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:32.078,1797218732.078,502,49.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:32.581,1797218732.582,502,50.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:33.082,1797218733.082,502,225.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:33.587,1797218733.587,502,66.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:34.088,1797218734.089,502,49.4,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:34.591,1797218734.591,502,50.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:35.096,1797218735.096,502,59.9,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:35.599,1797218735.599,502,48.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:36.104,1797218736.104,502,51.5,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:36.609,1797218736.609,502,51.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:37.113,1797218737.114,502,36.3,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:37.618,1797218737.619,502,38.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:38.123,1797218738.124,502,51.8,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:38.625,1797218738.625,502,46.4,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:39.130,1797218739.13,502,47.2,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:39.635,1797218739.635,502,49.0,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:40.138,1797218740.139,502,251.6,BOS,origin unreachable (Host Error: app down or wrong route)
+2026-12-13T22:25:40.643,1797218740.644,200,58.4,BOS,ok
+2026-12-13T22:25:41.148,1797218741.148,200,199.8,BOS,ok
+2026-12-13T22:25:41.653,1797218741.653,200,337.3,BOS,ok
+2026-12-13T22:25:42.158,1797218742.158,200,150.8,BOS,ok
+2026-12-13T22:25:42.663,1797218742.664,200,178.9,BOS,ok
+2026-12-13T22:25:43.168,1797218743.169,200,211.9,BOS,ok
+2026-12-13T22:25:43.673,1797218743.674,200,247.7,BOS,ok
+2026-12-13T22:25:44.178,1797218744.179,200,189.1,BOS,ok
+2026-12-13T22:25:44.683,1797218744.684,200,161.7,BOS,ok
+2026-12-13T22:25:45.188,1797218745.189,200,160.7,BOS,ok
+2026-12-13T22:25:45.693,1797218745.694,200,163.4,BOS,ok
+2026-12-13T22:25:46.197,1797218746.197,200,164.0,BOS,ok
+2026-12-13T22:25:46.702,1797218746.702,200,184.8,BOS,ok
+2026-12-13T22:25:47.204,1797218747.204,200,168.0,BOS,ok
+2026-12-13T22:25:47.709,1797218747.709,200,170.2,BOS,ok
+2026-12-13T22:25:48.214,1797218748.215,200,54.7,BOS,ok
+2026-12-13T22:25:48.716,1797218748.716,200,61.9,BOS,ok
+2026-12-13T22:25:49.221,1797218749.221,200,51.8,BOS,ok
+2026-12-13T22:25:49.722,1797218749.722,200,62.9,BOS,ok
+2026-12-13T22:25:50.227,1797218750.227,200,67.1,BOS,ok
+2026-12-13T22:25:50.727,1797218750.728,200,82.9,BOS,ok
+2026-12-13T22:25:51.232,1797218751.233,200,55.3,BOS,ok
+2026-12-13T22:25:51.737,1797218751.738,200,56.7,BOS,ok
+2026-12-13T22:25:52.242,1797218752.243,200,56.1,BOS,ok
+2026-12-13T22:25:52.747,1797218752.748,200,56.1,BOS,ok
+2026-12-13T22:25:53.250,1797218753.25,200,53.9,BOS,ok
+2026-12-13T22:25:53.751,1797218753.751,200,64.7,BOS,ok
+2026-12-13T22:25:54.252,1797218754.252,200,52.6,BOS,ok
+2026-12-13T22:25:54.753,1797218754.753,200,61.6,BOS,ok
+2026-12-13T22:25:55.258,1797218755.258,200,52.7,BOS,ok
+2026-12-13T22:25:55.762,1797218755.763,200,50.6,BOS,ok
+2026-12-13T22:25:56.267,1797218756.268,200,43.7,BOS,ok
+2026-12-13T22:25:56.768,1797218756.768,200,51.6,BOS,ok
+2026-12-13T22:25:57.268,1797218757.269,200,52.4,BOS,ok
+2026-12-13T22:25:57.773,1797218757.774,200,57.1,BOS,ok
+2026-12-13T22:25:58.278,1797218758.279,200,57.2,BOS,ok
+2026-12-13T22:25:58.782,1797218758.782,200,100.9,BOS,ok
+2026-12-13T22:25:59.287,1797218759.288,200,68.0,BOS,ok
+2026-12-13T22:25:59.791,1797218759.791,200,55.4,BOS,ok
+2026-12-13T22:26:00.296,1797218760.296,200,69.8,BOS,ok

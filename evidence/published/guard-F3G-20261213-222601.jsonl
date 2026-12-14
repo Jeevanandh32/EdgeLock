@@ -1,0 +1,62 @@
+{"time": "2026-12-14T03:26:03.197+00:00", "counts": {"PASS": 24, "WARN": 3, "FAIL": 0}, "non_pass": [{"check": "host_listeners", "target": "ControlCe *:5000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "ControlCe *:7000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "rapportd *:49493", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:05.278+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:07.579+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:09.186+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:11.248+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:13.343+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:15.332+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:17.450+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:19.158+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:21.457+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:23.526+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:25.362+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:27.528+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:29.492+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:26:37.630+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401", "no answer (OSError)", "no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:37.683+00:00", "counts": {"PASS": 16, "WARN": 4, "FAIL": 0}, "non_pass": [{"check": "host_listeners", "target": "ControlCe *:5000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "ControlCe *:7000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "rapportd *:49493", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "dns_cloudflare", "target": "app.jeevs.click", "verdict": "WARN", "detail": "lookup failed: [Errno 8] nodename nor servname provided, or not known"}], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:39.663+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:41.667+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:43.673+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:45.675+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:47.670+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:49.686+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:51.680+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:53.688+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:55.691+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:57.688+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:26:59.695+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:01.699+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:03.712+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:05.715+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:07.765+00:00", "counts": {"PASS": 16, "WARN": 4, "FAIL": 0}, "non_pass": [{"check": "host_listeners", "target": "ControlCe *:5000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "ControlCe *:7000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "rapportd *:49493", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "dns_cloudflare", "target": "app.jeevs.click", "verdict": "WARN", "detail": "lookup failed: [Errno 8] nodename nor servname provided, or not known"}], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:09.726+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:11.731+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:13.735+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:15.735+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:17.738+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:19.743+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:21.754+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:23.748+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:25.765+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:27.758+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:29.769+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:31.777+00:00", "counts": {"PASS": 15, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["no answer (gaierror)"]}
+{"time": "2026-12-14T03:27:38.805+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:40.644+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:42.751+00:00", "counts": {"PASS": 24, "WARN": 3, "FAIL": 0}, "non_pass": [{"check": "host_listeners", "target": "ControlCe *:5000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "ControlCe *:7000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "rapportd *:49493", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:44.729+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:46.753+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:48.696+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:54.094+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:27:58.252+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:02.879+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:07.387+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:09.498+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:11.506+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:13.280+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:15.401+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:17.803+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:20.283+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:21.975+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:24.079+00:00", "counts": {"PASS": 24, "WARN": 3, "FAIL": 0}, "non_pass": [{"check": "host_listeners", "target": "ControlCe *:5000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "ControlCe *:7000", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}, {"check": "host_listeners", "target": "rapportd *:49493", "verdict": "WARN", "detail": "listens on all interfaces, including global IPv6 (no NAT)"}], "edge_states": ["Access login", "denied 401"]}
+{"time": "2026-12-14T03:28:25.944+00:00", "counts": {"PASS": 19, "WARN": 0, "FAIL": 0}, "non_pass": [], "edge_states": ["Access login", "denied 401"]}

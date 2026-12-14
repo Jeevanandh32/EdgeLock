@@ -1,0 +1,41 @@
+22:19:24.982 probe and watchdog (pid 35471) started; baseline over QUIC 30 s
+22:19:55.050 BLOCK outbound UDP 7844 (block drop out quick proto udp from any to any port = 7844)
+22:20:10.642 watchdog pinned HTTP/2
+22:20:13.344 tunnel back: 4 connections (http2)
+22:20:13.361 holding 60 s on HTTP/2 with the block in place
+22:21:13.417 pf block removed
+22:21:13.434 UNBLOCKED; waiting for the watchdog to return to QUIC (3 UDP checks, 30 s apart)
+22:22:32.553 watchdog removed the pin
+22:22:35.238 tunnel back: 4 connections (quic)
+
+(script stopped here with a syntax error: the file was edited while this run was executing; cleanup trap ran normally)
+
+--- watchdog output (appended after the run) ---
+22:19:25.083  start  mode=act pinned=False ready=4
+22:19:25.083  tunnel_state  state=ok ready=4 pinned=False
+22:20:04.294  tunnel_state  state=degraded ready=3 pinned=False
+22:20:06.838  diagnosis  ready=2 verdict=quic_blocked udp=False tcp=True udp_detail=no reply in 1.5s tcp_detail=tcp connect to 2606:4700:a0::3 probe_ms=1539
+22:20:10.339  action  what=pinned protocol http2 and restarted cloudflared
+22:20:30.347  tunnel_state  state=ok ready=4 pinned=True
+22:20:31.858  revert_check  udp=False detail=no reply in 1.5s streak=0 needed=3
+22:21:02.514  revert_check  udp=False detail=no reply in 1.5s streak=0 needed=3
+22:21:31.703  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=1 needed=3
+22:22:01.876  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=2 needed=3
+22:22:32.064  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=3 needed=3
+22:22:32.384  action  what=removed http2 pin and restarted cloudflared (back to QUIC)
+22:22:52.390  stop  pinned=False
+
+--- probe summary (appended after the run) ---
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F5W-20261213-221925.csv
+
+22:19:25.058  START  UP  (ok)
+22:19:55.307  DOWN   timeout (no answer)
+22:20:20.498  UP     after 25.2s down
+22:22:32.495  DOWN   origin unreachable (Host Error: app down or wrong route)
+22:22:33.498  UP     after 1.0s down
+
+Requests: 404 · failed: 44 (10.9%) · latency p50 56.3 ms, p95 202.7 ms
+  outage at 22:19:55  25.2s  timeout (no answer)
+  outage at 22:22:32  1.0s  origin unreachable (Host Error: app down or wrong route)
+Saved evidence/logs/probe-F5W-20261213-221925.csv

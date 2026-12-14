@@ -1,0 +1,157 @@
+21:57:19.749 F4: probe started; service replica pid 23015; baseline 10 s
+21:57:29.781 F4: replica 2 started (pid 28841)
+21:57:30.844 F4 replica 2: 1/4 registered (protocol=quic)
+21:57:31.388 F4 replica 2: 2/4 registered (protocol=quic)
+21:57:31.932 F4 replica 2: 3/4 registered (protocol=quic)
+21:57:32.993 F4 replica 2: 4/4 registered (protocol=quic)
+21:57:33.009 F4: two replicas up; settling 20 s
+21:57:53.038 F4a: CRASH replica 2 (kill -9 28841)
+21:58:13.077 F4: replica 2 restarted (pid 29095)
+21:58:14.142 F4 replica 2: 2/4 registered (protocol=quic)
+21:58:15.203 F4 replica 2: 3/4 registered (protocol=quic)
+21:58:16.253 F4 replica 2: 4/4 registered (protocol=quic)
+21:58:31.283 F4b: CLEAN STOP service replica (bootout); replica 2 alone for 30 s
+21:59:01.367 F4b: service replica START (bootstrap)
+21:59:01.990 F4b service: 1/4 registered (protocol=quic)
+21:59:02.556 F4b service: 2/4 registered (protocol=quic)
+21:59:03.138 F4b service: 3/4 registered (protocol=quic)
+21:59:04.261 F4b service: 4/4 registered (protocol=quic)
+21:59:19.324 F4c: CRASH service replica (kill -9 29352)
+21:59:20.447 F4c service (launchd restart): 1/4 registered (protocol=quic)
+21:59:21.043 F4c service (launchd restart): 2/4 registered (protocol=quic)
+21:59:21.609 F4c service (launchd restart): 3/4 registered (protocol=quic)
+21:59:22.711 F4c service (launchd restart): 4/4 registered (protocol=quic)
+21:59:37.737 F4d: GRACEFUL STOP replica 2 (SIGTERM 29095)
+21:59:37.815 F4d: replica 2 exited; back to one replica
+
+--- service connector log (UTC); origin request noise removed ---
+2026-12-14T02:58:31Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-14T02:58:31Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=2606:4700:a0::10
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=0
+2026-12-14T02:58:31Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=198.41.192.27
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=2
+2026-12-14T02:58:31Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=198.41.200.13
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=3
+2026-12-14T02:58:31Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=198.41.200.43
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=1
+2026-12-14T02:58:31Z ERR no more connections active and exiting
+2026-12-14T02:59:01Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:59:01Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:59:01Z INF Initial protocol quic
+2026-12-14T02:59:01Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:59:01Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=<id-39> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=<id-39> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=<id-39> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=<id-39> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=<id-39> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=<id-39> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:01Z INF precheck component="Cloudflare API" details="API is reachable" run_id=<id-39> status=pass target=api.cloudflare.com:443
+2026-12-14T02:59:01Z INF precheck complete hard_fail=false run_id=<id-39> suggested_protocol=quic
+2026-12-14T02:59:01Z INF Registered tunnel connection connIndex=0 connection=<id-40> event=0 ip=2606:4700:a8::10 location=ewr15 protocol=quic
+2026-12-14T02:59:02Z INF Registered tunnel connection connIndex=1 connection=<id-41> event=0 ip=2606:4700:a0::5 location=bos03 protocol=quic
+2026-12-14T02:59:02Z INF Registered tunnel connection connIndex=2 connection=<id-42> event=0 ip=2606:4700:a0::9 location=bos03 protocol=quic
+2026-12-14T02:59:03Z INF Registered tunnel connection connIndex=3 connection=<id-43> event=0 ip=2606:4700:a8::7 location=ewr12 protocol=quic
+2026-12-14T02:59:19Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:59:19Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:59:19Z INF Initial protocol quic
+2026-12-14T02:59:20Z INF Registered tunnel connection connIndex=0 connection=<id-44> event=0 ip=2606:4700:a8::8 location=ewr12 protocol=quic
+2026-12-14T02:59:20Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:59:20Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=<id-45> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=<id-45> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=<id-45> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=<id-45> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=<id-45> status=pass target=region1.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=<id-45> status=pass target=region2.v2.argotunnel.com
+2026-12-14T02:59:20Z INF precheck component="Cloudflare API" details="API is reachable" run_id=<id-45> status=pass target=api.cloudflare.com:443
+2026-12-14T02:59:20Z INF precheck complete hard_fail=false run_id=<id-45> suggested_protocol=quic
+2026-12-14T02:59:20Z INF Registered tunnel connection connIndex=1 connection=<id-46> event=0 ip=2606:4700:a0::3 location=bos04 protocol=quic
+2026-12-14T02:59:21Z INF Registered tunnel connection connIndex=2 connection=<id-47> event=0 ip=2606:4700:a0::6 location=bos01 protocol=quic
+2026-12-14T02:59:22Z INF Registered tunnel connection connIndex=3 connection=<id-48> event=0 ip=2606:4700:a8::1 location=ewr14 protocol=quic
+
+--- replica 2 log ---
+2026-12-14T02:57:29Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:57:29Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:57:30Z INF Registered tunnel connection connIndex=0 connection=<id-28> event=0 ip=2606:4700:a8::8 location=ewr12 protocol=quic
+2026-12-14T02:57:30Z INF Registered tunnel connection connIndex=1 connection=<id-30> event=0 ip=2606:4700:a0::3 location=bos03 protocol=quic
+2026-12-14T02:57:31Z INF Registered tunnel connection connIndex=2 connection=<id-31> event=0 ip=2606:4700:a0::7 location=bos04 protocol=quic
+2026-12-14T02:57:32Z INF Registered tunnel connection connIndex=3 connection=<id-32> event=0 ip=2606:4700:a8::4 location=ewr14 protocol=quic
+2026-12-14T02:58:13Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:58:13Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:58:13Z INF Registered tunnel connection connIndex=0 connection=<id-34> event=0 ip=2606:4700:a8::9 location=ewr16 protocol=quic
+2026-12-14T02:58:13Z INF Registered tunnel connection connIndex=1 connection=<id-35> event=0 ip=2606:4700:a0::9 location=bos03 protocol=quic
+2026-12-14T02:58:15Z INF Registered tunnel connection connIndex=2 connection=<id-37> event=0 ip=2606:4700:a0::3 location=bos01 protocol=quic
+2026-12-14T02:58:15Z INF Registered tunnel connection connIndex=3 connection=<id-38> event=0 ip=2606:4700:a8::3 location=ewr12 protocol=quic
+2026-12-14T02:59:37Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=1
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=2
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=0
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=3
+2026-12-14T02:59:37Z ERR no more connections active and exiting
+
+--- probe summary ---
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F4-20261213-215719.csv
+
+21:57:19.838  START  UP  (ok)
+21:57:53.114  DOWN   timeout (no answer)
+21:57:58.189  UP     after 5.1s down
+21:59:19.850  DOWN   timeout (no answer)
+21:59:22.853  UP     after 3.0s down
+
+Requests: 291 · failed: 3 (1.0%) · latency p50 68.9 ms, p95 195.8 ms
+  outage at 21:57:53  5.1s  timeout (no answer)
+  outage at 21:59:19  3.0s  timeout (no answer)
+Saved evidence/logs/probe-F4-20261213-215719.csv
+21:59:53.183 done: ~/Downloads/Cloudflare/zero-trust-lab/evidence/logs/F4-20261213-215719.txt
+
+--- service connector log 02:57:19Z-02:59:53Z (regenerated after the run: the in-script extract came out empty under sudo) ---
+2026-12-14T02:58:31Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=0
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=2
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=3
+2026-12-14T02:58:31Z ERR Connection terminated connIndex=1
+2026-12-14T02:58:31Z ERR no more connections active and exiting
+2026-12-14T02:59:01Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:59:01Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:59:01Z INF Initial protocol quic
+2026-12-14T02:59:01Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:59:01Z INF precheck complete hard_fail=false run_id=<id-39> suggested_protocol=quic
+2026-12-14T02:59:01Z INF Registered tunnel connection connIndex=0 connection=<id-40> event=0 ip=2606:4700:a8::10 location=ewr15 protocol=quic
+2026-12-14T02:59:02Z INF Registered tunnel connection connIndex=1 connection=<id-41> event=0 ip=2606:4700:a0::5 location=bos03 protocol=quic
+2026-12-14T02:59:02Z INF Registered tunnel connection connIndex=2 connection=<id-42> event=0 ip=2606:4700:a0::9 location=bos03 protocol=quic
+2026-12-14T02:59:03Z INF Registered tunnel connection connIndex=3 connection=<id-43> event=0 ip=2606:4700:a8::7 location=ewr12 protocol=quic
+2026-12-14T02:59:19Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:59:19Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:59:19Z INF Initial protocol quic
+2026-12-14T02:59:20Z INF Registered tunnel connection connIndex=0 connection=<id-44> event=0 ip=2606:4700:a8::8 location=ewr12 protocol=quic
+2026-12-14T02:59:20Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:59:20Z INF precheck complete hard_fail=false run_id=<id-45> suggested_protocol=quic
+2026-12-14T02:59:20Z INF Registered tunnel connection connIndex=1 connection=<id-46> event=0 ip=2606:4700:a0::3 location=bos04 protocol=quic
+2026-12-14T02:59:21Z INF Registered tunnel connection connIndex=2 connection=<id-47> event=0 ip=2606:4700:a0::6 location=bos01 protocol=quic
+2026-12-14T02:59:22Z INF Registered tunnel connection connIndex=3 connection=<id-48> event=0 ip=2606:4700:a8::1 location=ewr14 protocol=quic
+
+--- replica 2 log (regenerated) ---
+2026-12-14T02:57:29Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:57:29Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:57:29Z INF Initial protocol quic
+2026-12-14T02:57:30Z INF Registered tunnel connection connIndex=0 connection=<id-28> event=0 ip=2606:4700:a8::8 location=ewr12 protocol=quic
+2026-12-14T02:57:30Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:57:30Z INF precheck complete hard_fail=false run_id=<id-29> suggested_protocol=quic
+2026-12-14T02:57:30Z INF Registered tunnel connection connIndex=1 connection=<id-30> event=0 ip=2606:4700:a0::3 location=bos03 protocol=quic
+2026-12-14T02:57:31Z INF Registered tunnel connection connIndex=2 connection=<id-31> event=0 ip=2606:4700:a0::7 location=bos04 protocol=quic
+2026-12-14T02:57:32Z INF Registered tunnel connection connIndex=3 connection=<id-32> event=0 ip=2606:4700:a8::4 location=ewr14 protocol=quic
+2026-12-14T02:58:13Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:58:13Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:58:13Z INF Initial protocol quic
+2026-12-14T02:58:13Z INF Registered tunnel connection connIndex=0 connection=<id-34> event=0 ip=2606:4700:a8::9 location=ewr16 protocol=quic
+2026-12-14T02:58:13Z INF Registered tunnel connection connIndex=1 connection=<id-35> event=0 ip=2606:4700:a0::9 location=bos03 protocol=quic
+2026-12-14T02:58:13Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T02:58:13Z INF precheck complete hard_fail=false run_id=<id-36> suggested_protocol=quic
+2026-12-14T02:58:15Z INF Registered tunnel connection connIndex=2 connection=<id-37> event=0 ip=2606:4700:a0::3 location=bos01 protocol=quic
+2026-12-14T02:58:15Z INF Registered tunnel connection connIndex=3 connection=<id-38> event=0 ip=2606:4700:a8::3 location=ewr12 protocol=quic
+2026-12-14T02:59:37Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=1
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=2
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=0
+2026-12-14T02:59:37Z ERR Connection terminated connIndex=3
+2026-12-14T02:59:37Z ERR no more connections active and exiting

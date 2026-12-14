@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Site Network Operations Console</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --text: #1b1f24; --muted: #667085; --line: #e4e7ec; --soft: #eef1f5;
+    --excellent: #12a150; --good: #4caf8f; --fair: #e0a800; --weak: #98a2b3; --unusable: #d92d20;
+    --high: #d92d20; --medium: #dc8a00; --low: #12a150; --accent: #2f6fed; --accent-soft: rgba(47,111,237,.12);
+    --radar: #0f1a14; --radar-line: rgba(18,161,80,.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0f13; --card: #161a21; --text: #e6e8ec; --muted: #98a2b3; --line: #262b35; --soft: #1d222b;
+            --weak: #667085; --accent-soft: rgba(47,111,237,.2); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+           justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line);
+           background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); }
+  header h1 { font-size: 17px; margin: 0; }
+  nav a { color: var(--accent); text-decoration: none; font-size: 13px; margin-right: 14px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--low); animation: pulse 2s infinite; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+          animation: rise .5s ease both; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .tile { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  .tile .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .tile .value { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--muted); font-size: 12px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px;
+           padding: 7px 12px; cursor: pointer; transition: transform .1s, background .2s; }
+  button:active { transform: scale(.97); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .65; cursor: progress; }
+  input { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); min-width: 0; flex: 1; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .risk-high { background: var(--high); } .risk-medium { background: var(--medium); } .risk-low { background: var(--low); }
+  .sig-excellent { background: var(--excellent); } .sig-good { background: var(--good); } .sig-fair { background: var(--fair); }
+  .sig-weak { background: var(--weak); } .sig-unusable { background: var(--unusable); } .sig-unknown { background: var(--muted); }
+  .zone-covered { background: var(--excellent); } .zone-grey-area { background: var(--weak); } .zone-dead-zone { background: var(--unusable); } .zone-unknown { background: var(--muted); }
+  .reason { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .error { color: var(--high); font-size: 13px; }
+  .note { font-size: 13px; color: var(--muted); background: var(--soft); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; user-select: none; }
+  th.sort { cursor: pointer; } th.sort:hover { color: var(--text); } th.sort[data-dir]::after { content: attr(data-dir); margin-left: 4px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr { transition: background .3s; }
+  tbody tr.flash { animation: flash 1.6s ease; }
+  tbody tr.enter { animation: rise .35s ease both; }
+  .table-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+  .bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; min-width: 70px; }
+  .bar > span { display: block; height: 100%; border-radius: 4px; animation: grow .9s cubic-bezier(.2,.8,.2,1) both; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hidden-name { color: var(--muted); font-style: italic; }
+
+  /* Diagnostics: layer stack */
+  .diag { display: grid; gap: 16px; grid-template-columns: minmax(240px, 320px) 1fr; }
+  @media (max-width: 760px) { .diag { grid-template-columns: 1fr; } }
+  .stack { display: flex; flex-direction: column-reverse; gap: 6px; }
+  .layer { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
+           background: var(--soft); border: 1px solid transparent; cursor: pointer; transition: border-color .2s, transform .2s; }
+  .layer:hover { transform: translateX(3px); }
+  .layer.sel { border-color: var(--accent); }
+  .layer .nm { flex: 1; font-weight: 600; font-size: 14px; }
+  .layer .vl { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .layer.checking::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+                           animation: shimmer 1.1s infinite; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--weak); flex: none; transition: background .3s; }
+  .dot.ok { background: var(--low); } .dot.warn { background: var(--medium); } .dot.fail { background: var(--high); animation: pulse 1.4s infinite; }
+  .dot.pop { animation: pop .45s ease; }
+  .st { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .st-ok { background: var(--low); } .st-warn { background: var(--medium); } .st-fail { background: var(--high); } .st-info, .st-skip { background: var(--muted); }
+  .verdict { border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--line); animation: rise .4s ease both; }
+  .verdict b { display: block; font-size: 16px; }
+  .verdict.ok { border-left: 5px solid var(--low); } .verdict.warn { border-left: 5px solid var(--medium); } .verdict.fail { border-left: 5px solid var(--high); }
+  .stack-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 2px 0 6px; display: flex; justify-content: space-between; }
+
+  /* Signal meter + sparkline */
+  .meter { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
+  .meter span { width: 14px; border-radius: 3px; background: var(--soft); transition: background .5s, transform .5s; transform-origin: bottom; }
+  .meter span.on { background: var(--sigc, var(--good)); }
+  .sigbox { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .big { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .big small { font-size: 15px; color: var(--muted); font-weight: 500; }
+  svg.spark { width: 100%; height: 120px; display: block; }
+  svg.spark path.line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  svg.spark path.area { fill: var(--accent-soft); }
+  svg.spark text { font-size: 10px; fill: var(--muted); }
+
+  /* Radar */
+  .radar-wrap { position: relative; max-width: 420px; margin: 0 auto; }
+  svg.radar { width: 100%; display: block; border-radius: 50%; background: radial-gradient(circle, #133322 0%, var(--radar) 70%); }
+  svg.radar circle.ring { fill: none; stroke: var(--radar-line); }
+  svg.radar circle.grey { fill: rgba(152,162,179,.16); }
+  svg.radar text { font-size: 9px; fill: rgba(200,230,210,.7); }
+  svg.radar .sweep { transform-origin: 150px 150px; animation: spin 4s linear infinite; }
+  svg.radar .blip { cursor: pointer; transform-box: fill-box; transform-origin: center; animation: blip 4s linear infinite; }
+  svg.radar .blip:hover { stroke: #fff; stroke-width: 2; }
+  svg.radar .blip.sel { stroke: #fff; stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 10px; justify-content: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px;
+         font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.2); opacity: 0; transition: opacity .15s; white-space: nowrap; }
+
+  .chan { display: grid; grid-template-columns: 100px 1fr 26px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .progress { height: 4px; background: var(--soft); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+  .progress span { display: block; height: 100%; background: var(--accent); width: 0; }
+  .progress.run span { animation: fill 2.6s linear forwards; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(217,45,32,.0); opacity: 1; } 50% { box-shadow: 0 0 0 5px rgba(18,161,80,.18); opacity: .75; } }
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @keyframes pop { 0% { transform: scale(.3); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  @keyframes flash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes blip { 0% { opacity: 1; transform: scale(1.7); } 12% { opacity: 1; transform: scale(1); } 70%,100% { opacity: .45; transform: scale(1); } }
+  @keyframes fill { to { width: 100%; } }
+  @keyframes grow { from { width: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Site Network Operations Console · Admin</h1>
+    <nav><a href="/">Staff page</a><a href="#diag">Diagnostics</a><a href="#sensor">Sensor</a><a href="#radar-card">Radar</a><a href="#nets">Networks</a><a href="#survey-card">Survey</a></nav>
+  </div>
+  <div class="row">
+    <span class="live" id="live"><i></i><span id="live-text">Live</span></span>
+    <button class="primary" id="scan-btn">Scan Wi-Fi now</button>
+  </div>
+</header>
+
+<main>
+  <!-- Diagnostics -->
+  <section class="card" id="diag">
+    <h2>Office diagnostics <small id="diag-meta">bottom-up: the lowest failing layer is the one to fix</small>
+      <button class="primary" id="diag-btn">Run diagnostics</button></h2>
+    <div id="diag-verdict"></div>
+    <div class="error" id="diag-error"></div>
+    <div class="diag">
+      <div>
+        <div class="stack-label"><span>App host ↑</span><span>click a layer</span></div>
+        <div class="stack" id="stack"></div>
+        <div class="stack-label"><span>Wi-Fi ↓ (bottom)</span><span></span></div>
+      </div>
+      <div>
+        <div class="table-wrap" style="max-height:none">
+          <table>
+            <thead><tr><th>Check</th><th>Result</th><th>Detail / what to try</th></tr></thead>
+            <tbody id="diag-rows"><tr><td colspan="3" class="reason">Press “Run diagnostics” (about 3 seconds). Use it when a user says the app is slow or flaky.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sensor -->
+  <section class="card" id="sensor">
+    <h2>Office sensor connection <small id="cur-updated">live, every 3 s</small></h2>
+    <div class="sigbox">
+      <div class="meter" id="meter"><span style="height:20%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:100%"></span></div>
+      <div><div class="big"><span id="rssi-big">–</span> <small>dBm</small></div><div class="reason" id="rssi-sub">waiting…</div></div>
+      <div class="grid" id="current" style="flex:1;min-width:280px"></div>
+    </div>
+    <svg class="spark" id="spark"></svg>
+    <div class="reason">Signal over the last few minutes. The grey band is the grey area (−70 to −80 dBm); below it is a dead zone.</div>
+    <div class="error" id="cur-error"></div>
+  </section>
+
+  <div class="two">
+    <!-- Radar -->
+    <section class="card" id="radar-card">
+      <h2>Signal radar <small>closer to the center = stronger · click a blip</small></h2>
+      <div class="radar-wrap" id="radar-wrap">
+        <svg class="radar" id="radar" viewBox="0 0 300 300"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--low)"></i>Low risk</span><span><i style="background:var(--medium)"></i>Medium</span><span><i style="background:var(--high)"></i>High risk</span><span><i style="background:rgba(152,162,179,.5)"></i>Grey-area ring</span></div>
+    </section>
+
+    <section class="card">
+      <h2>At a glance <small id="scan-meta">loading…</small></h2>
+      <div class="grid" id="summary"></div>
+      <h2 style="margin-top:18px">Channel congestion <small>strong networks per channel</small></h2>
+      <div id="channels"></div>
+    </section>
+  </div>
+
+  <!-- Networks -->
+  <section class="card" id="nets">
+    <h2>Nearby networks <small id="net-count"></small></h2>
+    <div class="note" id="names-note" hidden>macOS hides network names unless the app has Location permission. Signal, channel and security are still measured (see README: “Show network names”).</div>
+    <div class="row" style="margin-bottom:6px"><input id="search" placeholder="Filter by name, security, channel…" style="max-width:320px"></div>
+    <div class="chips" id="chips"></div>
+    <div class="error" id="net-error"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th class="sort" data-key="ssid">Network</th><th class="sort" data-key="rssi" data-dir="↓">Signal</th>
+          <th class="sort" data-key="channel">Band / channel</th><th class="sort" data-key="security">Security</th><th class="sort" data-key="risk">Risk</th>
+        </tr></thead>
+        <tbody id="networks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Survey -->
+  <section class="card" id="survey-card">
+    <h2>Coverage survey <small>carry the Mac room to room, then record</small></h2>
+    <form class="row" id="survey-form">
+      <input id="loc" placeholder="Where is the Mac? e.g. Kitchen" maxlength="40" required>
+      <button class="primary" type="submit" id="survey-btn">Record here</button>
+    </form>
+    <div class="progress" id="survey-progress"><span></span></div>
+    <div class="error" id="survey-error"></div>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Location</th><th>Signal</th><th>SNR</th><th>Zone</th><th></th></tr></thead>
+        <tbody id="survey"></tbody>
+      </table>
+    </div>
+    <p class="reason">Grey area: below −70 dBm or SNR below 20 dB (connects, but slow and drops). Dead zone: below −80 dBm or SNR below 10 dB.</p>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// All text goes in via textContent: network names come from whoever runs the network.
+function el(tag, props = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v;
+    else if (k.startsWith("data-")) n.setAttribute(k, v); else n[k] = v;
+  }
+  for (const c of children) if (c != null) n.append(c instanceof Node ? c : String(c));
+  return n;
+}
+const SVG = "http://www.w3.org/2000/svg";
+function sv(tag, attrs = {}, ...children) {
+  const n = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  for (const c of children) if (c != null) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+const slug = (s) => String(s).replace(/\s+/g, "-");
+const badge = (kind, value, text) => el("span", { class: `badge ${kind}-${slug(value)}` }, text ?? value);
+const ago = (t) => { const s = Math.round(Date.now() / 1000 - t); return s < 60 ? `${s}s ago` : `${Math.round(s / 60)} min ago`; };
+const MIN = -95, MAX = -30;
+const pct = (dbm) => Math.max(0, Math.min(100, ((dbm - MIN) / (MAX - MIN)) * 100));
+const sigColor = (s) => `var(--${s === "unknown" ? "muted" : s})`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Animated number: counts from the current value to the new one.
+function tween(node, to, decimals = 0, ms = 700) {
+  const from = parseFloat(node.dataset.v ?? to);
+  node.dataset.v = to;
+  if (reduce || from === to || isNaN(from)) { node.textContent = to.toFixed(decimals); return; }
+  const t0 = performance.now();
+  const step = () => { const t = performance.now();
+    const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = (from + (to - from) * e).toFixed(decimals);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+// Bars start at 0 width and grow on the next frame so the transition plays.
+function bar(width, color) {
+  return el("div", { class: "bar" }, el("span", { style: `width:${width}%;background:${color}` }));
+}
+function signalBar(rssi, signal) {
+  return el("div", {}, bar(pct(rssi), sigColor(signal)), el("div", { class: "reason" }, `${rssi} dBm · ${signal}`));
+}
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || `HTTP ${r.status}`);
+  return body;
+}
+
+// ---------------- Sensor: live meter + sparkline ----------------
+const history = [];          // [{t, rssi}]
+let currentRssi = null;
+function drawSpark() {
+  const svg = $("spark"), W = svg.clientWidth || 600, H = 120, lo = -95, hi = -30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const y = (v) => H - ((v - lo) / (hi - lo)) * H;
+  const kids = [
+    sv("rect", { x: 0, y: y(-70), width: W, height: y(-80) - y(-70), fill: "rgba(152,162,179,.18)" }),
+    sv("rect", { x: 0, y: y(-80), width: W, height: H - y(-80), fill: "rgba(217,45,32,.07)" }),
+  ];
+  for (const g of [-50, -60, -70, -80, -90]) {
+    kids.push(sv("line", { x1: 0, x2: W, y1: y(g), y2: y(g), stroke: "currentColor", "stroke-opacity": .08 }));
+    kids.push(sv("text", { x: 4, y: y(g) - 2 }, g));
+  }
+  if (history.length > 1) {
+    const n = 60, step = W / (n - 1), pts = history.slice(-n), off = (n - pts.length) * step;
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${(off + i * step).toFixed(1)},${y(p.rssi).toFixed(1)}`).join(" ");
+    kids.push(sv("path", { class: "area", d: `${d} L${W},${H} L${off},${H} Z` }));
+    kids.push(sv("path", { class: "line", d }));
+    const last = pts[pts.length - 1];
+    kids.push(sv("circle", { cx: W, cy: y(last.rssi), r: 4, fill: "var(--accent)" }));
+  }
+  svg.replaceChildren(...kids);
+}
+function setMeter(signal) {
+  const lit = { excellent: 5, good: 4, fair: 3, weak: 2, unusable: 1 }[signal] ?? 0;
+  const m = $("meter"); m.style.setProperty("--sigc", sigColor(signal));
+  [...m.children].forEach((s, i) => s.classList.toggle("on", i < lit));
+}
+async function loadCurrent() {
+  try {
+    const c = await api("/admin/api/current");
+    $("cur-error").textContent = ""; $("live").style.opacity = 1; $("live-text").textContent = "Live";
+    if (!c.connected) { $("rssi-sub").textContent = c.reason; currentRssi = null; return; }
+    currentRssi = c.rssi;
+    history.push({ t: Date.now(), rssi: c.rssi }); if (history.length > 200) history.shift();
+    tween($("rssi-big"), c.rssi);
+    $("rssi-sub").replaceChildren(badge("sig", c.signal), " ", badge("zone", c.zone), ` · ${c.ssid || "name hidden by macOS"}`);
+    setMeter(c.signal);
+    const tile = (label, valueNode, sub) => el("div", { class: "tile" }, el("div", { class: "label" }, label), valueNode, el("div", { class: "sub" }, sub));
+    const box = $("current");
+    if (!box.children.length) {
+      box.append(
+        tile("SNR", el("div", { class: "value", id: "v-snr" }, "–"), "signal − noise (dB)"),
+        tile("Noise", el("div", { class: "value", id: "v-noise" }, "–"), "dBm"),
+        tile("Link speed", el("div", { class: "value", id: "v-rate" }, "–"), "Mbps"),
+        tile("Band", el("div", { class: "value", id: "v-band" }, "–"), el("span", { id: "v-band-sub" })));
+    }
+    if (c.snr != null) tween($("v-snr"), c.snr);
+    if (c.noise != null) tween($("v-noise"), c.noise);
+    tween($("v-rate"), Math.round(c.tx_rate_mbps));
+    $("v-band").textContent = c.band || "–";
+    $("v-band-sub").textContent = `ch ${c.channel} · ${c.width_mhz} MHz · ${c.security}`;
+    $("cur-updated").textContent = "live · updated " + new Date().toLocaleTimeString();
+    drawSpark();
+  } catch (e) {
+    $("cur-error").textContent = e.message; $("live").style.opacity = .5; $("live-text").textContent = "Offline";
+  }
+}
+
+// ---------------- Radar ----------------
+let lastScan = null, selected = null;
+const R = 135, C = 150, SWEEP_S = 4;
+const radius = (rssi) => Math.max(8, Math.min(R, ((-30 - rssi) / 65) * R));
+// Stable pseudo-random angle per network, so blips don't jump between refreshes.
+function angleFor(n, i) {
+  const key = n.bssid || `${n.band}|${n.channel}|${n.security}|${n.width_mhz}|${i}`;
+  let h = 0; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % 360;
+}
+function drawRadar(scan) {
+  const svg = $("radar");
+  const kids = [
+    sv("circle", { class: "grey", cx: C, cy: C, r: radius(-80) }),
+    sv("circle", { cx: C, cy: C, r: radius(-70), fill: "#133322" }),
+  ];
+  for (const g of [-50, -60, -70, -80, -90]) {
+    kids.push(sv("circle", { class: "ring", cx: C, cy: C, r: radius(g) }));
+    kids.push(sv("text", { x: C + 3, y: C - radius(g) + 10 }, g));
+  }
+  kids.push(sv("line", { x1: C, y1: C - R, x2: C, y2: C + R, stroke: "var(--radar-line)" }));
+  kids.push(sv("line", { x1: C - R, y1: C, x2: C + R, y2: C, stroke: "var(--radar-line)" }));
+  // Sweep: a fading wedge that rotates clockwise from 12 o'clock.
+  const defs = sv("defs", {}, sv("linearGradient", { id: "sw", x1: "0", y1: "0", x2: "1", y2: "0" },
+    sv("stop", { offset: "0", "stop-color": "rgb(40,220,120)", "stop-opacity": "0" }),
+    sv("stop", { offset: "1", "stop-color": "rgb(40,220,120)", "stop-opacity": ".45" })));
+  kids.push(defs);
+  const wedge = `M${C},${C} L${C - R * Math.sin(Math.PI / 6)},${C - R * Math.cos(Math.PI / 6)} A${R},${R} 0 0 1 ${C},${C - R} Z`;
+  kids.push(sv("g", { class: "sweep" }, sv("path", { d: wedge, fill: "url(#sw)" }),
+    sv("line", { x1: C, y1: C, x2: C, y2: C - R, stroke: "rgb(60,240,140)", "stroke-width": 1.5 })));
+  // Blips: each one flashes as the sweep passes its angle.
+  (scan?.networks || []).forEach((n, i) => {
+    const a = angleFor(n, i), r = radius(n.rssi), rad = a * Math.PI / 180;
+    const color = `var(--${n.risk})`;
+    const b = sv("circle", { class: "blip" + (selected === i ? " sel" : ""), cx: (C + r * Math.sin(rad)).toFixed(1),
+      cy: (C - r * Math.cos(rad)).toFixed(1), r: n.risk === "high" ? 6 : 4.5, fill: color,
+      style: `animation-delay:${(a / 360 * SWEEP_S - SWEEP_S).toFixed(2)}s` });
+    b.addEventListener("mousemove", (ev) => showTip(ev, n));
+    b.addEventListener("mouseleave", () => { $("tip").style.opacity = 0; });
+    b.addEventListener("click", () => selectNetwork(i));
+    kids.push(b);
+  });
+  kids.push(sv("circle", { cx: C, cy: C, r: 4, fill: "#fff" }));
+  kids.push(sv("text", { x: C + 6, y: C + 12, fill: "#fff" }, "sensor"));
+  svg.replaceChildren(...kids);
+}
+function showTip(ev, n) {
+  const tip = $("tip"), box = $("radar-wrap").getBoundingClientRect();
+  tip.replaceChildren(el("b", {}, n.ssid || "Hidden name"), el("br"), `${n.rssi} dBm · ${n.band} ch ${n.channel}`, el("br"), `${n.security} · ${n.risk} risk`);
+  tip.style.left = (ev.clientX - box.left + 12) + "px"; tip.style.top = (ev.clientY - box.top + 12) + "px"; tip.style.opacity = 1;
+}
+function selectNetwork(i) {
+  selected = selected === i ? null : i;
+  drawRadar(lastScan);
+  filter = "all"; $("search").value = ""; renderChips(); renderTable();
+  const row = document.querySelector(`tr[data-idx="${i}"]`);
+  if (row && selected !== null) { row.scrollIntoView({ behavior: "smooth", block: "center" }); row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash"); }
+}
+
+// ---------------- Networks table: filter + sort ----------------
+let filter = "all", sortKey = "rssi", sortDir = -1;
+const FILTERS = {
+  all: ["All", () => true],
+  risky: ["Risky", (n) => n.risk !== "low"],
+  weak: ["Weak signal", (n) => n.rssi < -70],
+  "2.4 GHz": ["2.4 GHz", (n) => n.band === "2.4 GHz"],
+  "5 GHz": ["5 GHz", (n) => n.band === "5 GHz"],
+  "6 GHz": ["6 GHz", (n) => n.band === "6 GHz"],
+};
+function renderChips() {
+  const nets = lastScan?.networks || [];
+  $("chips").replaceChildren(...Object.entries(FILTERS).map(([k, [label, fn]]) =>
+    el("button", { class: "chip" + (filter === k ? " on" : ""), onclick: () => { filter = k; renderChips(); renderTable(); } },
+      `${label} (${nets.filter(fn).length})`)));
+}
+const RISK_ORDER = { high: 0, medium: 1, low: 2 };
+function renderTable(animate = false) {
+  const q = $("search").value.trim().toLowerCase();
+  const rows = (lastScan?.networks || []).map((n, i) => ({ n, i }))
+    .filter(({ n }) => FILTERS[filter][1](n))
+    .filter(({ n }) => !q || [n.ssid, n.security, n.band, `ch ${n.channel}`, n.risk].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => {
+      const va = sortKey === "risk" ? RISK_ORDER[a.n.risk] : a.n[sortKey] ?? "", vb = sortKey === "risk" ? RISK_ORDER[b.n.risk] : b.n[sortKey] ?? "";
+      return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+    });
+  $("networks").replaceChildren(...(rows.length ? rows.map(({ n, i }, k) => el("tr", {
+      class: (animate ? "enter" : "") + (selected === i ? " flash" : ""), "data-idx": i, style: animate ? `animation-delay:${Math.min(k * 25, 600)}ms` : "",
+      onclick: () => selectNetwork(i) },
+    el("td", {}, n.ssid ? n.ssid : el("span", { class: "hidden-name" }, "Hidden by macOS"), n.bssid ? el("div", { class: "reason" }, n.bssid) : null),
+    el("td", {}, signalBar(n.rssi, n.signal)),
+    el("td", { class: "num" }, `${n.band} · ch ${n.channel}`, el("div", { class: "reason" }, n.width_mhz ? `${n.width_mhz} MHz` : "")),
+    el("td", {}, n.security),
+    el("td", {}, badge("risk", n.risk), ...n.risk_reasons.map(r => el("div", { class: "reason" }, r))),
+  )) : [el("tr", {}, el("td", { colSpan: 5, class: "reason" }, "No networks match."))]));
+}
+document.querySelectorAll("th.sort").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.key;
+  sortDir = sortKey === k ? -sortDir : (k === "rssi" ? -1 : 1); sortKey = k;
+  document.querySelectorAll("th.sort").forEach(h => h.removeAttribute("data-dir"));
+  th.dataset.dir = sortDir > 0 ? "↑" : "↓";
+  renderTable();
+}));
+$("search").addEventListener("input", () => renderTable());
+
+// ---------------- Scan rendering ----------------
+function renderScan(data, animate = false) {
+  $("net-error").textContent = data.error || "";
+  const scan = data.scan;
+  const bg = data.background_interval_s > 0 ? `auto-scan every ${data.background_interval_s}s` : "auto-scan off";
+  if (!scan) { $("scan-meta").textContent = `No scan yet · ${bg}`; drawRadar(null); return; }
+  const isNew = !lastScan || lastScan.time !== scan.time;
+  lastScan = scan;
+  $("scan-meta").textContent = `last scan ${ago(scan.time)} (${scan.duration_s}s) · ${bg}`;
+  $("names-note").hidden = scan.names_visible;
+  $("net-count").textContent = `${scan.summary.total} found`;
+
+  const s = scan.summary, risky = (s.by_risk.high || 0) + (s.by_risk.medium || 0);
+  const weak = (s.by_signal.weak || 0) + (s.by_signal.unusable || 0);
+  const top = scan.channels[0];
+  const tiles = [
+    ["Networks nearby", s.total, Object.entries(s.by_band).map(([b, n]) => `${b}: ${n}`).join(" · ")],
+    ["Risky to join", risky, `${s.by_risk.high || 0} high · ${s.by_risk.medium || 0} medium`],
+    ["Weak signal", weak, "below −70 dBm here"],
+    ["Busiest channel", top ? top.channel : 0, top ? `${top.networks} networks · ${top.band}` : "–"],
+  ];
+  const box = $("summary");
+  if (!box.children.length) box.append(...tiles.map(([l], i) => el("div", { class: "tile" }, el("div", { class: "label" }, l),
+    el("div", { class: "value", id: `sum-${i}` }, "0"), el("div", { class: "sub", id: `sum-sub-${i}` }))));
+  tiles.forEach(([, v, sub], i) => { tween($(`sum-${i}`), v); $(`sum-sub-${i}`).textContent = sub; });
+
+  const max = Math.max(1, ...scan.channels.map(c => c.networks));
+  $("channels").replaceChildren(...(scan.channels.length ? scan.channels.slice(0, 10).map(c =>
+    el("div", { class: "chan" }, `${c.band} · ${c.channel}`, bar((c.networks / max) * 100, c.networks > 3 ? "var(--medium)" : "var(--accent)"), String(c.networks)))
+    : [el("div", { class: "reason" }, "No strong networks.")]));
+
+  if (isNew) { selected = null; drawRadar(scan); renderChips(); renderTable(animate || isNew); }
+}
+async function loadNetworks() { try { renderScan(await api("/admin/api/networks")); } catch (e) { $("net-error").textContent = e.message; } }
+$("scan-btn").onclick = async () => {
+  const b = $("scan-btn"); b.disabled = true; b.textContent = "Scanning…";
+  try { renderScan(await api("/admin/api/scan", { method: "POST" }), true); }
+  catch (e) { $("net-error").textContent = e.message; }
+  finally { b.disabled = false; b.textContent = "Scan Wi-Fi now"; }
+};
+
+// ---------------- Diagnostics: animated layer stack ----------------
+const LAYERS = ["Office Wi-Fi", "Router (LAN)", "Internet", "DNS", "Cloudflare Tunnel", "App host (Mac)"];
+let diag = null, selLayer = null;
+function layerStatus(layer) {
+  const s = (diag?.checks || []).filter(c => c.layer === layer).map(c => c.status);
+  return s.includes("fail") ? "fail" : s.includes("warn") ? "warn" : s.length ? "ok" : "";
+}
+function renderStack(checking = false) {
+  $("stack").replaceChildren(...LAYERS.map((layer) => {
+    const first = (diag?.checks || []).find(c => c.layer === layer && c.status !== "info");
+    return el("div", { class: "layer" + (checking ? " checking" : "") + (selLayer === layer ? " sel" : ""), "data-layer": layer,
+      onclick: () => { if (diag) { selLayer = selLayer === layer ? null : layer; renderStack(); renderDiagRows(); } } },
+      el("span", { class: "dot " + (checking ? "" : layerStatus(layer)) }), el("span", { class: "nm" }, layer),
+      el("span", { class: "vl" }, checking ? "checking…" : first ? first.value : ""));
+  }));
+}
+function renderDiagRows() {
+  const rows = [];
+  for (const layer of LAYERS) {
+    if (selLayer && selLayer !== layer) continue;
+    const checks = diag.checks.filter(c => c.layer === layer); if (!checks.length) continue;
+    rows.push(el("tr", { class: "enter" }, el("td", { colSpan: 3, style: "font-weight:600;background:var(--soft)" }, layer)));
+    checks.forEach((c, k) => rows.push(el("tr", { class: "enter", style: `animation-delay:${k * 60}ms` },
+      el("td", {}, el("span", { class: `st st-${c.status}` }), c.name), el("td", { class: "num" }, c.value),
+      el("td", {}, c.detail, c.advice ? el("div", { class: "reason" }, "→ " + c.advice) : null))));
+  }
+  $("diag-rows").replaceChildren(...rows);
+}
+$("diag-btn").onclick = async () => {
+  const b = $("diag-btn"); b.disabled = true; b.textContent = "Running…";
+  $("diag-error").textContent = ""; $("diag-verdict").replaceChildren(); selLayer = null;
+  renderStack(true);
+  try {
+    diag = await api("/admin/api/diagnostics");
+    $("diag-meta").textContent = `ran ${new Date(diag.time * 1000).toLocaleTimeString()} in ${diag.duration_s}s`;
+    // Reveal results bottom-up, one layer at a time.
+    const nodes = [...$("stack").children];
+    for (let i = 0; i < LAYERS.length; i++) {
+      await new Promise(r => setTimeout(r, reduce ? 0 : 180));
+      const n = nodes[i], layer = LAYERS[i], first = diag.checks.find(c => c.layer === layer && c.status !== "info");
+      n.classList.remove("checking");
+      const dot = n.querySelector(".dot"); dot.className = "dot pop " + layerStatus(layer);
+      n.querySelector(".vl").textContent = first ? first.value : "";
+    }
+    const worst = LAYERS.find(l => ["fail", "warn"].includes(layerStatus(l)));
+    selLayer = worst || null;
+    renderStack(); renderDiagRows();
+    $("diag-verdict").replaceChildren(el("div", { class: `verdict ${diag.verdict.status}` }, el("b", {}, diag.verdict.summary), diag.verdict.next));
+  } catch (e) { $("diag-error").textContent = e.message; renderStack(); }
+  finally { b.disabled = false; b.textContent = "Run diagnostics"; }
+};
+
+// ---------------- Survey ----------------
+async function loadSurvey() {
+  try {
+    const rows = await api("/admin/api/survey");
+    $("survey").replaceChildren(...(rows.length ? rows.map((r, k) => el("tr", { class: "enter", style: `animation-delay:${k * 50}ms` },
+      el("td", {}, r.location, el("div", { class: "reason" }, `${r.samples} samples · ${ago(r.last_time)}`)),
+      el("td", {}, signalBar(r.rssi, r.signal)), el("td", { class: "num" }, `${r.snr ?? "–"} dB`), el("td", {}, badge("zone", r.zone)),
+      el("td", {}, el("button", { onclick: () => clearLoc(r.location), title: "Delete this location" }, "✕")),
+    )) : [el("tr", {}, el("td", { colSpan: 5, class: "reason" }, "No survey points yet. Type a room name and record."))]));
+  } catch (e) { $("survey-error").textContent = e.message; }
+}
+async function clearLoc(location) { await api(`/admin/api/survey?location=${encodeURIComponent(location)}`, { method: "DELETE" }); loadSurvey(); }
+$("survey-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const b = $("survey-btn"), p = $("survey-progress");
+  b.disabled = true; b.textContent = "Measuring…"; $("survey-error").textContent = "";
+  p.classList.remove("run"); void p.offsetWidth; p.classList.add("run");
+  try {
+    await api("/admin/api/survey", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ location: $("loc").value }) });
+    $("loc").value = ""; loadSurvey();
+  } catch (e) { $("survey-error").textContent = e.message; }
+  finally { b.disabled = false; b.textContent = "Record here"; setTimeout(() => p.classList.remove("run"), 400); }
+};
+
+renderStack(); drawSpark(); drawRadar(null);
+addEventListener("resize", drawSpark);
+loadCurrent(); loadNetworks(); loadSurvey();
+setInterval(loadCurrent, 3000);
+setInterval(loadNetworks, 15000);
+</script>
+</body>
+</html>

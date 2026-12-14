@@ -1,0 +1,10 @@
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F3-20261213-214132.csv
+
+21:41:32.038  START  UP  (ok)
+21:54:01.163  DOWN   timeout (no answer)
+21:55:07.119  UP     after 66.0s down
+
+Requests: 1772 · failed: 126 (7.1%) · latency p50 61.2 ms, p95 192.9 ms
+  outage at 21:54:01  66.0s  timeout (no answer)
+Saved evidence/logs/probe-F3-20261213-214132.csv

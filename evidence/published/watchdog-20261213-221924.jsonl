@@ -1,0 +1,13 @@
+{"time": "2026-12-14T03:19:25.083+00:00", "event": "start", "mode": "act", "pinned": false, "ready": 4}
+{"time": "2026-12-14T03:19:25.083+00:00", "event": "tunnel_state", "state": "ok", "ready": 4, "pinned": false}
+{"time": "2026-12-14T03:20:04.294+00:00", "event": "tunnel_state", "state": "degraded", "ready": 3, "pinned": false}
+{"time": "2026-12-14T03:20:06.838+00:00", "event": "diagnosis", "ready": 2, "verdict": "quic_blocked", "udp": false, "tcp": true, "udp_detail": "no reply in 1.5s", "tcp_detail": "tcp connect to 2606:4700:a0::3", "probe_ms": 1539}
+{"time": "2026-12-14T03:20:10.339+00:00", "event": "action", "what": "pinned protocol http2 and restarted cloudflared"}
+{"time": "2026-12-14T03:20:30.347+00:00", "event": "tunnel_state", "state": "ok", "ready": 4, "pinned": true}
+{"time": "2026-12-14T03:20:31.858+00:00", "event": "revert_check", "udp": false, "detail": "no reply in 1.5s", "streak": 0, "needed": 3}
+{"time": "2026-12-14T03:21:02.513+00:00", "event": "revert_check", "udp": false, "detail": "no reply in 1.5s", "streak": 0, "needed": 3}
+{"time": "2026-12-14T03:21:31.703+00:00", "event": "revert_check", "udp": true, "detail": "version negotiation from 2606:4700:a0::6", "streak": 1, "needed": 3}
+{"time": "2026-12-14T03:22:01.876+00:00", "event": "revert_check", "udp": true, "detail": "version negotiation from 2606:4700:a0::6", "streak": 2, "needed": 3}
+{"time": "2026-12-14T03:22:32.064+00:00", "event": "revert_check", "udp": true, "detail": "version negotiation from 2606:4700:a0::6", "streak": 3, "needed": 3}
+{"time": "2026-12-14T03:22:32.384+00:00", "event": "action", "what": "removed http2 pin and restarted cloudflared (back to QUIC)"}
+{"time": "2026-12-14T03:22:52.390+00:00", "event": "stop", "pinned": false}

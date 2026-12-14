@@ -1,0 +1,10 @@
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F2-20261213-222459.csv
+
+22:24:59.296  START  UP  (ok)
+22:25:09.379  DOWN   origin unreachable (Host Error: app down or wrong route)
+22:25:40.643  UP     after 31.3s down
+
+Requests: 122 · failed: 62 (50.8%) · latency p50 61.9 ms, p95 247.7 ms
+  outage at 22:25:09  31.3s  origin unreachable (Host Error: app down or wrong route)
+Saved evidence/logs/probe-F2-20261213-222459.csv

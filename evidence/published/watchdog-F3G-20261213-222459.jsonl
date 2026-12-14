@@ -1,0 +1,21 @@
+{"time": "2026-12-14T03:26:01.687+00:00", "event": "start", "mode": "dry-run", "pinned": false, "ready": 4}
+{"time": "2026-12-14T03:26:01.688+00:00", "event": "tunnel_state", "state": "ok", "ready": 4, "pinned": false}
+{"time": "2026-12-14T03:26:32.863+00:00", "event": "tunnel_state", "state": "degraded", "ready": 0, "pinned": false}
+{"time": "2026-12-14T03:26:33.877+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:26:39.897+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:26:45.912+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:26:51.927+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 4}
+{"time": "2026-12-14T03:26:57.940+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:27:03.958+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 4}
+{"time": "2026-12-14T03:27:09.974+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 4}
+{"time": "2026-12-14T03:27:15.995+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:27:22.012+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 6}
+{"time": "2026-12-14T03:27:28.028+00:00", "event": "diagnosis", "ready": 0, "verdict": "network_down", "udp": false, "tcp": false, "udp_detail": "no edge address resolved", "tcp_detail": "no edge address resolved", "probe_ms": 5}
+{"time": "2026-12-14T03:27:34.178+00:00", "event": "diagnosis", "ready": 0, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::6", "tcp_detail": "tcp connect to 2606:4700:a0::10", "probe_ms": 140}
+{"time": "2026-12-14T03:27:40.297+00:00", "event": "diagnosis", "ready": 0, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::6", "tcp_detail": "tcp connect to 2606:4700:a0::10", "probe_ms": 111}
+{"time": "2026-12-14T03:27:46.356+00:00", "event": "diagnosis", "ready": 1, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::3", "tcp_detail": "tcp connect to 2606:4700:a0::3", "probe_ms": 50}
+{"time": "2026-12-14T03:27:52.540+00:00", "event": "diagnosis", "ready": 1, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::6", "tcp_detail": "tcp connect to 2606:4700:a0::5", "probe_ms": 172}
+{"time": "2026-12-14T03:27:58.754+00:00", "event": "diagnosis", "ready": 1, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::3", "tcp_detail": "tcp connect to 2606:4700:a0::6", "probe_ms": 206}
+{"time": "2026-12-14T03:28:04.906+00:00", "event": "diagnosis", "ready": 1, "verdict": "transport_ok", "udp": true, "tcp": true, "udp_detail": "version negotiation from 2606:4700:a0::8", "tcp_detail": "tcp connect to 2606:4700:a0::7", "probe_ms": 141}
+{"time": "2026-12-14T03:28:09.913+00:00", "event": "tunnel_state", "state": "ok", "ready": 4, "pinned": false}
+{"time": "2026-12-14T03:28:26.007+00:00", "event": "stop", "pinned": false}

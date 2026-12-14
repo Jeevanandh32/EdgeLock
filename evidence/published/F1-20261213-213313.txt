@@ -1,0 +1,54 @@
+21:33:13.995 probe started; connector pid 13749; baseline 10 s
+21:33:24.026 A: CLEAN STOP (launchctl bootout)
+21:33:24.115 A: connector running? no
+21:34:24.166 A: after 60s, connector running? no (no self-healing)
+21:34:24.182 A: START (launchctl bootstrap)
+21:34:24.751 A: 1/4 connections registered
+21:34:25.305 A: 2/4 connections registered
+21:34:25.860 A: 3/4 connections registered
+21:34:26.955 A: 4/4 connections registered
+21:34:47.018 B: CRASH (kill -9 pid 22850)
+21:34:47.044 B: launchd restarted it on its own (new pid 23015)
+21:34:47.624 B: 1/4 connections registered
+21:34:48.179 B: 2/4 connections registered
+21:34:48.734 B: 3/4 connections registered
+21:34:49.827 B: 4/4 connections registered
+21:35:09.977 probe stopped
+
+--- connector log during the run (UTC); origin request noise removed ---
+2026-12-14T02:33:24Z INF Initiating graceful shutdown due to signal terminated ...
+2026-12-14T02:33:24Z ERR Connection terminated connIndex=0
+2026-12-14T02:33:24Z ERR Connection terminated connIndex=1
+2026-12-14T02:33:24Z ERR Connection terminated connIndex=2
+2026-12-14T02:33:24Z ERR Connection terminated connIndex=3
+2026-12-14T02:33:24Z ERR no more connections active and exiting
+2026-12-14T02:34:24Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:34:24Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:34:24Z INF precheck complete hard_fail=false run_id=<id-1> suggested_protocol=quic
+2026-12-14T02:34:24Z INF Registered tunnel connection connIndex=0 connection=<id-2> event=0 ip=2606:4700:a0::6 location=bos01 protocol=quic
+2026-12-14T02:34:24Z INF Registered tunnel connection connIndex=1 connection=<id-3> event=0 ip=2606:4700:a8::4 location=ewr15 protocol=quic
+2026-12-14T02:34:25Z INF Registered tunnel connection connIndex=2 connection=<id-4> event=0 ip=2606:4700:a8::10 location=ewr14 protocol=quic
+2026-12-14T02:34:26Z INF Registered tunnel connection connIndex=3 connection=<id-5> event=0 ip=2606:4700:a0::9 location=bos01 protocol=quic
+2026-12-14T02:34:47Z INF Starting tunnel tunnelID=<tunnel-id>
+2026-12-14T02:34:47Z WRN No ingress rules were defined in provided config (if any) nor from the cli, cloudflared will return 503 for all incoming HTTP requests
+2026-12-14T02:34:47Z INF Registered tunnel connection connIndex=0 connection=<id-6> event=0 ip=2606:4700:a0::9 location=bos03 protocol=quic
+2026-12-14T02:34:47Z INF precheck complete hard_fail=false run_id=<id-7> suggested_protocol=quic
+2026-12-14T02:34:47Z INF Registered tunnel connection connIndex=1 connection=<id-8> event=0 ip=2606:4700:a8::7 location=ewr16 protocol=quic
+2026-12-14T02:34:48Z INF Registered tunnel connection connIndex=2 connection=<id-9> event=0 ip=2606:4700:a8::6 location=ewr12 protocol=quic
+2026-12-14T02:34:49Z INF Registered tunnel connection connIndex=3 connection=<id-10> event=0 ip=2606:4700:a0::6 location=bos01 protocol=quic
+
+--- probe summary ---
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F1-20261213-213314.csv
+
+21:33:14.071  START  UP  (ok)
+21:33:24.147  DOWN   origin unreachable (Host Error: app down or wrong route)
+21:34:25.617  UP     after 61.5s down
+21:34:47.272  DOWN   timeout (no answer)
+21:34:52.809  UP     after 5.5s down
+
+Requests: 222 · failed: 125 (56.3%) · latency p50 64.5 ms, p95 214.3 ms
+  outage at 21:33:24  61.5s  origin unreachable (Host Error: app down or wrong route)
+  outage at 21:34:47  5.5s  timeout (no answer)
+Saved evidence/logs/probe-F1-20261213-213314.csv
+21:35:10.008 done: ~/Downloads/Cloudflare/zero-trust-lab/evidence/logs/F1-20261213-213313.txt

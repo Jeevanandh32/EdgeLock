@@ -1,0 +1,21 @@
+22:26:01.687  start  mode=dry-run pinned=False ready=4
+22:26:01.688  tunnel_state  state=ok ready=4 pinned=False
+22:26:32.863  tunnel_state  state=degraded ready=0 pinned=False
+22:26:33.877  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:26:39.897  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:26:45.912  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:26:51.927  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=4
+22:26:57.940  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:27:03.958  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=4
+22:27:09.974  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=4
+22:27:15.995  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:27:22.012  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=6
+22:27:28.028  diagnosis  ready=0 verdict=network_down udp=False tcp=False udp_detail=no edge address resolved tcp_detail=no edge address resolved probe_ms=5
+22:27:34.178  diagnosis  ready=0 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::6 tcp_detail=tcp connect to 2606:4700:a0::10 probe_ms=140
+22:27:40.297  diagnosis  ready=0 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::6 tcp_detail=tcp connect to 2606:4700:a0::10 probe_ms=111
+22:27:46.356  diagnosis  ready=1 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::3 tcp_detail=tcp connect to 2606:4700:a0::3 probe_ms=50
+22:27:52.540  diagnosis  ready=1 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::6 tcp_detail=tcp connect to 2606:4700:a0::5 probe_ms=172
+22:27:58.755  diagnosis  ready=1 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::3 tcp_detail=tcp connect to 2606:4700:a0::6 probe_ms=206
+22:28:04.906  diagnosis  ready=1 verdict=transport_ok udp=True tcp=True udp_detail=version negotiation from 2606:4700:a0::8 tcp_detail=tcp connect to 2606:4700:a0::7 probe_ms=141
+22:28:09.913  tunnel_state  state=ok ready=4 pinned=False
+22:28:26.007  stop  pinned=False

@@ -1,0 +1,23 @@
+21:29:20 probe started; baseline 10 s
+21:29:30 APP STOP (SIGINT to pid 15330)
+21:29:30 app exited: yes
+21:30:00 APP START (pid 21709)
+21:30:01 app answering locally
+21:30:21 probe stopped
+
+--- connector log during the run (UTC); repeated lines collapsed ---
+2026-12-14T02:29:30Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8080: connect: connection refused" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:8080
+(61 repeated lines omitted)
+
+--- probe summary ---
+Probing https://app.jeevs.click/api/ping every 0.5s. Ctrl+C to stop.
+Writing evidence/logs/probe-F2-20261213-212920.csv
+
+21:29:20.186  START  UP  (ok)
+21:29:30.260  DOWN   origin unreachable (Host Error: app down or wrong route)
+21:30:01.478  UP     after 31.2s down
+
+Requests: 122 · failed: 62 (50.8%) · latency p50 78.8 ms, p95 235.9 ms
+  outage at 21:29:30  31.2s  origin unreachable (Host Error: app down or wrong route)
+Saved evidence/logs/probe-F2-20261213-212920.csv
+21:30:21 done: ~/Downloads/Cloudflare/zero-trust-lab/evidence/logs/F2-20261213-212920.txt

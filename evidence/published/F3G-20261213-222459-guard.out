@@ -1,0 +1,4 @@
+Guard watching app.jeevs.click every 2.0s -> evidence/logs/guard-F3G-20261213-222601.jsonl
+
+Rounds: 62 · rounds with a fail-open: 0 -> stayed closed
+Saved evidence/logs/guard-F3G-20261213-222601.jsonl

@@ -1,0 +1,13 @@
+22:19:25.083  start  mode=act pinned=False ready=4
+22:19:25.083  tunnel_state  state=ok ready=4 pinned=False
+22:20:04.294  tunnel_state  state=degraded ready=3 pinned=False
+22:20:06.838  diagnosis  ready=2 verdict=quic_blocked udp=False tcp=True udp_detail=no reply in 1.5s tcp_detail=tcp connect to 2606:4700:a0::3 probe_ms=1539
+22:20:10.339  action  what=pinned protocol http2 and restarted cloudflared
+22:20:30.347  tunnel_state  state=ok ready=4 pinned=True
+22:20:31.858  revert_check  udp=False detail=no reply in 1.5s streak=0 needed=3
+22:21:02.514  revert_check  udp=False detail=no reply in 1.5s streak=0 needed=3
+22:21:31.703  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=1 needed=3
+22:22:01.876  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=2 needed=3
+22:22:32.064  revert_check  udp=True detail=version negotiation from 2606:4700:a0::6 streak=3 needed=3
+22:22:32.384  action  what=removed http2 pin and restarted cloudflared (back to QUIC)
+22:22:52.390  stop  pinned=False

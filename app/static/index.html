@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check my connection · Site Network Operations Console</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --text: #1b1f24; --muted: #667085; --line: #e4e7ec; --soft: #eef1f5;
+    --ok: #12a150; --warn: #dc8a00; --fail: #d92d20; --accent: #2f6fed; --accent-soft: rgba(47,111,237,.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0f13; --card: #161a21; --text: #e6e8ec; --muted: #98a2b3; --line: #262b35; --soft: #1d222b; --accent-soft: rgba(47,111,237,.22); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--card); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  nav a { color: var(--accent); text-decoration: none; font-size: 13px; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; animation: rise .5s ease both; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .card h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: transform .1s; }
+  button:active { transform: scale(.97); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
+  button:disabled { opacity: .65; cursor: progress; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .reason { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .error { color: var(--fail); font-size: 13px; }
+
+  /* Path diagram */
+  .path { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto; align-items: center; gap: 0; margin: 8px 0 4px; }
+  .node { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; min-width: 70px; }
+  .node .ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 24px;
+              background: var(--soft); border: 2px solid var(--line); transition: border-color .3s, box-shadow .3s, transform .2s; }
+  .node:hover .ic { transform: translateY(-2px); }
+  .node .lb { font-size: 12px; font-weight: 600; text-align: center; }
+  .node .sub { font-size: 11px; color: var(--muted); text-align: center; min-height: 15px; }
+  .node.active .ic { border-color: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); animation: breathe 1.2s ease-in-out infinite; }
+  .node.ok .ic { border-color: var(--ok); } .node.warn .ic { border-color: var(--warn); } .node.fail .ic { border-color: var(--fail); }
+  .node.sel .lb { color: var(--accent); }
+  .link { min-width: 12px; position: relative; height: 4px; border-radius: 2px; background: var(--line); margin: 0 4px 34px; overflow: visible; transition: background .4s; }
+  .link.ok { background: var(--ok); } .link.warn { background: var(--warn); } .link.fail { background: var(--fail); }
+  .link .ms { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .link.active::before, .link.active::after { content: ""; position: absolute; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+                                               box-shadow: 0 0 10px var(--accent); animation: packet 1s linear infinite; }
+  .link.active::after { animation-delay: .5s; }
+  @media (max-width: 560px) { .node .ic { width: 42px; height: 42px; font-size: 19px; border-radius: 12px; } .node { min-width: 54px; } .node .lb { font-size: 11px; } }
+
+  /* Progress steps */
+  .steps { display: flex; gap: 6px; margin-top: 12px; }
+  .steps span { flex: 1; height: 5px; border-radius: 3px; background: var(--soft); position: relative; overflow: hidden; }
+  .steps span.done { background: var(--accent); }
+  .steps span.now::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: shimmer 1s infinite; }
+  .progress-text { color: var(--muted); font-size: 13px; margin-top: 6px; min-height: 19px; }
+
+  /* Live latency chart */
+  svg.spark { width: 100%; height: 110px; display: block; }
+  svg.spark text { font-size: 10px; fill: var(--muted); }
+
+  /* Gauges */
+  .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .gauge { text-align: center; }
+  .gauge svg { width: 100%; max-width: 240px; }
+  .gauge .val { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .gauge .lb { font-size: 12px; color: var(--muted); }
+  .needle { transition: transform 1.2s cubic-bezier(.2,.9,.2,1.15); transform-origin: 100px 100px; }
+
+  /* Verdict + table */
+  .verdict { border-radius: 14px; padding: 16px; border: 1px solid var(--line); background: var(--card); animation: pop .5s ease both; }
+  .verdict b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .verdict.ok { border-left: 7px solid var(--ok); } .verdict.warn { border-left: 7px solid var(--warn); } .verdict.fail { border-left: 7px solid var(--fail); }
+  .verdict ol { margin: 8px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.enter { animation: rise .35s ease both; }
+  .layer-head td { font-weight: 600; background: var(--soft); }
+  .st { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .st-ok { background: var(--ok); } .st-warn { background: var(--warn); } .st-fail { background: var(--fail); } .st-info, .st-skip { background: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  .filter-note { font-size: 12px; color: var(--accent); cursor: pointer; }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+  details summary::after { content: "+"; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details[open] > :not(summary) { animation: rise .3s ease both; }
+  details p, details ol { margin: 6px 0; font-size: 14px; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.96); } 100% { opacity: 1; transform: none; } }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 10px transparent; } }
+  @keyframes packet { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 10px); opacity: 0; } }
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Check my connection</h1>
+    <div class="meta" id="who">Site Network Operations Console</div>
+  </div>
+  <nav><a href="/admin">Admin console →</a> <span class="reason">(admins only)</span></nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Is it me, or is it the office? <small>about 15 seconds</small></h2>
+    <div class="path" id="path">
+      <div class="node" data-layer="Your connection"><div class="ic">📱</div><div class="lb">You</div><div class="sub" id="sub-you"></div></div>
+      <div class="link" id="link-1"><span class="ms" id="ms-1"></span></div>
+      <div class="node" data-layer="Cloudflare"><div class="ic">☁️</div><div class="lb">Cloudflare</div><div class="sub" id="sub-cf"></div></div>
+      <div class="link" id="link-2"><span class="ms" id="ms-2"></span></div>
+      <div class="node" data-layer="Office path"><div class="ic">🔒</div><div class="lb">Tunnel</div><div class="sub" id="sub-tun"></div></div>
+      <div class="link" id="link-3"><span class="ms" id="ms-3"></span></div>
+      <div class="node" data-layer="Office path"><div class="ic">🏢</div><div class="lb">Office app</div><div class="sub" id="sub-app"></div></div>
+    </div>
+    <p class="reason" style="text-align:center;margin:0">Tap a hop to see its checks. Green = healthy, amber = degraded, red = failing.</p>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="run">Run check</button>
+      <button id="copy" disabled>Copy report for admin</button>
+    </div>
+    <div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="progress-text" id="progress">Press “Run check”. It times your connection and the office separately.</div>
+    <div class="error" id="error"></div>
+  </section>
+
+  <section id="verdict"></section>
+
+  <section class="card" id="live-card" hidden>
+    <h2>Live latency <small>each dot is one request</small></h2>
+    <svg class="spark" id="spark"></svg>
+    <div class="row reason" style="gap:16px"><span><b style="color:#12a150">●</b> You → Cloudflare</span><span><b style="color:#2f6fed">●</b> You → office (full path)</span></div>
+  </section>
+
+  <section class="card" id="speed-card" hidden>
+    <h2>Speed to the office <small>limited by the slower of your connection and the office uplink</small></h2>
+    <div class="gauges">
+      <div class="gauge"><svg viewBox="0 0 200 115" id="g-down"></svg><div class="val"><span id="v-down">0</span> <small>Mbps</small></div><div class="lb">Download</div></div>
+      <div class="gauge"><svg viewBox="0 0 200 115" id="g-up"></svg><div class="val"><span id="v-up">0</span> <small>Mbps</small></div><div class="lb">Upload</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <h2>Results <span class="filter-note" id="filter-note" hidden>Showing one hop · show all</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Check</th><th>Result</th><th>Detail / what to try</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Troubleshooting guide</h2>
+    <details>
+      <summary>The app is slow or keeps stalling</summary>
+      <ol>
+        <li>Run the check above. Read the verdict: it says whether the delay is on your side or the office side.</li>
+        <li>Switch networks (Wi-Fi ↔ mobile data) and run it again. If the result improves, your first network is the problem.</li>
+        <li>On Wi-Fi: move closer to the router or away from walls and microwaves, then re-run.</li>
+        <li>If the verdict says “office side”, press <b>Copy report for admin</b> and send it. The report includes a request ID (Ray ID) the admin can look up.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>I see a Cloudflare error page</summary>
+      <p><b>“Host Error” / 502:</b> Cloudflare reached the office, but the app there isn't answering. Tell the admin.</p>
+      <p><b>Error 1033 or “tunnel” error:</b> the office connector is offline (Mac asleep, off, or disconnected). Tell the admin.</p>
+      <p><b>Timeouts (524):</b> the office app took too long to answer. Try again; if it repeats, tell the admin.</p>
+      <p>Always include the <b>Ray ID</b> shown at the bottom of the error page.</p>
+    </details>
+    <details>
+      <summary>I keep getting the login page, or “access denied”</summary>
+      <p><b>Login page again:</b> normal. Sessions expire (for example every 15 minutes) and you log in with a fresh code.</p>
+      <p><b>No code arrives:</b> check spam; the code comes from Cloudflare. Only approved emails receive one.</p>
+      <p><b>“You don't have access”:</b> your email isn't approved for that page. For example, staff can use this page but not the admin console.</p>
+      <p><b>Login loop:</b> clear cookies for this site, or try a private window.</p>
+    </details>
+    <details>
+      <summary>The site won't open at all on one network</summary>
+      <p>Some workplace or school networks block new or uncommon domains (you may see “Web page blocked”). Try mobile data. If it works there, that network's filter is blocking the site, not the office.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) { if (k === "class") n.className = v; else if (k === "style") n.style.cssText = v; else n[k] = v; }
+  for (const c of children) if (c != null) n.append(c instanceof Node ? c : String(c));
+  return n;
+}
+const SVG = "http://www.w3.org/2000/svg";
+function sv(tag, attrs = {}, ...children) {
+  const n = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  for (const c of children) if (c != null) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const round = (x) => x == null ? null : Math.round(x);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function tween(node, to, decimals = 0, ms = 1200) {
+  const from = parseFloat(node.textContent) || 0;
+  if (reduce) { node.textContent = to.toFixed(decimals); return; }
+  const t0 = performance.now();
+  const step = () => { const t = performance.now(); const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = (from + (to - from) * e).toFixed(decimals); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---------------- Visual state ----------------
+const nodes = [...document.querySelectorAll(".node")];
+const links = [$("link-1"), $("link-2"), $("link-3")];
+function setActive(nodeIdx = [], linkIdx = []) {
+  nodes.forEach((n, i) => n.classList.toggle("active", nodeIdx.includes(i)));
+  links.forEach((l, i) => l.classList.toggle("active", linkIdx.includes(i)));
+}
+function setStep(i, text) {
+  [...$("steps").children].forEach((s, k) => { s.className = k < i ? "done" : k === i ? "now" : ""; });
+  $("progress").textContent = text;
+}
+function setStatus(elm, status) { elm.classList.remove("ok", "warn", "fail"); if (status && status !== "info" && status !== "skip") elm.classList.add(status); }
+
+// Live latency chart
+const samples = { edge: [], app: [] };
+function drawSpark() {
+  const all = [...samples.edge, ...samples.app].filter(v => v != null);
+  const svg = $("spark"), W = svg.clientWidth || 600, H = 110, n = 10;
+  const hi = Math.max(100, ...all) * 1.15;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x = (i) => 20 + i * ((W - 40) / (n - 1)), y = (v) => H - 14 - (v / hi) * (H - 24);
+  const kids = [];
+  for (const g of [0.25, 0.5, 0.75, 1].map(f => Math.round(hi * f / 10) * 10)) {
+    kids.push(sv("line", { x1: 0, x2: W, y1: y(g), y2: y(g), stroke: "currentColor", "stroke-opacity": .08 }));
+    kids.push(sv("text", { x: 2, y: y(g) - 2 }, g + " ms"));
+  }
+  for (const [key, color] of [["edge", "#12a150"], ["app", "#2f6fed"]]) {
+    const pts = samples[key].map((v, i) => v == null ? null : [x(i), y(v)]);
+    const d = pts.filter(Boolean).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+    if (d) kids.push(sv("path", { d, fill: "none", stroke: color, "stroke-width": 2, "stroke-opacity": .6 }));
+    pts.forEach((p, i) => { if (p) kids.push(sv("circle", { cx: p[0], cy: p[1], r: i === pts.length - 1 ? 5 : 3.5, fill: color }));
+                           else kids.push(sv("text", { x: x(i) - 3, y: H - 2, fill: "#d92d20" }, "✕")); });
+  }
+  $("spark").replaceChildren(...kids);
+}
+
+// Gauges: semicircle, log scale 0.1–1000 Mbps
+function drawGauge(id) {
+  const arc = (a0, a1, color) => { const p = (a) => [100 - 80 * Math.cos(a), 100 - 80 * Math.sin(a)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1); return sv("path", { d: `M${x0},${y0} A80,80 0 0 1 ${x1},${y1}`, stroke: color, "stroke-width": 14, fill: "none" }); };
+  const svg = $(id);
+  svg.replaceChildren(arc(0, Math.PI * .3, "#d92d20"), arc(Math.PI * .3, Math.PI * .55, "#dc8a00"), arc(Math.PI * .55, Math.PI, "#12a150"),
+    ...[1, 10, 100, 1000].map(v => { const a = gaugeAngle(v), r = 64; return sv("text", { x: 100 - r * Math.cos(a), y: 104 - r * Math.sin(a), "text-anchor": "middle", "font-size": 9, fill: "currentColor", opacity: .55 }, v); }),
+    sv("g", { class: "needle", id: id + "-n", style: "transform: rotate(0deg)" }, sv("line", { x1: 100, y1: 100, x2: 28, y2: 100, stroke: "currentColor", "stroke-width": 3, "stroke-linecap": "round" })),
+    sv("circle", { cx: 100, cy: 100, r: 6, fill: "currentColor" }));
+}
+function gaugeAngle(mbps) { const v = Math.max(0.1, Math.min(1000, mbps)); return (Math.log10(v) + 1) / 4 * Math.PI; }
+function setGauge(id, mbps) {
+  $(id + "-n").style.transform = `rotate(${gaugeAngle(mbps) * 180 / Math.PI}deg)`;
+  tween($(id === "g-down" ? "v-down" : "v-up"), mbps, 1);
+}
+
+// ---------------- Measurement ----------------
+async function timed(url, opts = {}, timeoutMs = 4000) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  const start = performance.now();
+  try {
+    const r = await fetch(url, { cache: "no-store", ...opts, signal: ctrl.signal });
+    const body = await r.arrayBuffer();
+    return { ok: r.ok, status: r.status, ms: performance.now() - start, body, type: r.headers.get("content-type") || "" };
+  } catch (e) { return { ok: false, status: 0, ms: null, error: e.name }; }
+  finally { clearTimeout(t); }
+}
+function stats(list) {
+  const ok = list.filter(s => s.ok).map(s => s.ms), sorted = [...ok].sort((a, b) => a - b);
+  const q = (p) => sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] : null;
+  const jitter = ok.length > 1 ? ok.slice(1).reduce((s, v, i) => s + Math.abs(v - ok[i]), 0) / (ok.length - 1) : null;
+  return { p50: q(0.5), p95: q(0.95), jitter, loss: ((list.length - ok.length) / list.length) * 100, n: list.length };
+}
+async function probe(url, count, key, label) {
+  await timed(url + Date.now()); // warm-up opens the connection; not counted
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    $("progress").textContent = `${label} ${i + 1}/${count}…`;
+    const r = await timed(url + Date.now() + "-" + i);
+    out.push(r); samples[key].push(r.ok ? r.ms : null); drawSpark();
+    await sleep(150);
+  }
+  return out;
+}
+const parseTrace = (buf) => Object.fromEntries(new TextDecoder().decode(buf).trim().split("\n").map(l => l.split("=")).filter(p => p.length === 2));
+const check = (layer, name, status, value, detail, advice = "") => ({ layer, name, status, value, detail, advice });
+
+let report = null, checks = [], filterLayer = null;
+const L1 = "Your connection", L2 = "Cloudflare", L3 = "Office path", L4 = "Access & security";
+
+function renderRows() {
+  const rows = [];
+  for (const layer of [L1, L2, L3, L4]) {
+    if (filterLayer && filterLayer !== layer) continue;
+    const cs = checks.filter(c => c.layer === layer); if (!cs.length) continue;
+    rows.push(el("tr", { class: "layer-head enter" }, el("td", { colSpan: 3 }, layer)));
+    cs.forEach((c, k) => rows.push(el("tr", { class: "enter", style: `animation-delay:${k * 70}ms` },
+      el("td", {}, el("span", { class: `st st-${c.status}` }), c.name), el("td", { class: "num" }, c.value),
+      el("td", {}, c.detail, c.advice ? el("div", { class: "reason" }, "→ " + c.advice) : null))));
+  }
+  $("rows").replaceChildren(...rows);
+  $("filter-note").hidden = !filterLayer;
+}
+nodes.forEach(n => n.addEventListener("click", () => {
+  if (!checks.length) return;
+  filterLayer = filterLayer === n.dataset.layer ? null : n.dataset.layer;
+  nodes.forEach(m => m.classList.toggle("sel", filterLayer && m.dataset.layer === filterLayer));
+  renderRows(); $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}));
+$("filter-note").onclick = () => { filterLayer = null; nodes.forEach(m => m.classList.remove("sel")); renderRows(); };
+
+async function run() {
+  $("run").disabled = true; $("copy").disabled = true; $("error").textContent = "";
+  checks = []; filterLayer = null; samples.edge = []; samples.app = [];
+  $("verdict").replaceChildren(); $("results").hidden = true;
+  nodes.forEach(n => setStatus(n, null)); links.forEach(l => { setStatus(l, null); l.querySelector(".ms").textContent = ""; });
+  ["sub-you", "sub-cf", "sub-tun", "sub-app"].forEach(id => $(id).textContent = "");
+  $("live-card").hidden = false; drawSpark();
+  try {
+    setStep(0, "Asking Cloudflare who you are…"); setActive([0, 1], [0]);
+    const whoRes = await timed("/api/whoami?" + Date.now());
+    const who = whoRes.ok ? JSON.parse(new TextDecoder().decode(whoRes.body)) : {};
+    const traceRes = await timed("/cdn-cgi/trace?" + Date.now());
+    const viaCF = traceRes.ok && traceRes.type.includes("text/plain") && new TextDecoder().decode(traceRes.body).includes("colo=");
+    const trace = viaCF ? parseTrace(traceRes.body) : {};
+    if (trace.colo) $("sub-cf").textContent = trace.colo;
+
+    setStep(1, "Timing your connection to Cloudflare…"); setActive([0, 1], [0]);
+    const edge = viaCF ? stats(await probe("/cdn-cgi/trace?", 10, "edge", "You → Cloudflare")) : null;
+    if (edge) { $("ms-1").textContent = `${round(edge.p50)} ms`; }
+
+    setStep(2, "Timing the full path to the office…"); setActive([0, 1, 2, 3], [0, 1, 2]);
+    const app = stats(await probe("/api/ping?", 10, "app", "You → office"));
+
+    setStep(3, "Measuring download speed from the office…"); setActive([2, 3], [1, 2]);
+    $("speed-card").hidden = false; drawGauge("g-down"); drawGauge("g-up");
+    let size = 1_000_000;
+    let dl = await timed(`/api/download?bytes=${size}&t=${Date.now()}`, {}, 15000);
+    if (dl.ok && dl.ms < 1500) { size = 5_000_000; dl = await timed(`/api/download?bytes=${size}&t=${Date.now()}`, {}, 20000); }
+    const dlMbps = dl.ok ? (size * 8) / (dl.ms / 1000) / 1e6 : null;
+    setGauge("g-down", dlMbps ?? 0);
+
+    setStep(4, "Measuring upload speed to the office…");
+    const upBytes = new Uint8Array(2_000_000);
+    for (let i = 0; i < upBytes.length; i += 65536) crypto.getRandomValues(upBytes.subarray(i, i + 65536));
+    const up = await timed("/api/upload?" + Date.now(), { method: "POST", body: upBytes, headers: { "Content-Type": "application/octet-stream" } }, 20000);
+    const upMbps = up.ok ? (upBytes.length * 8) / (up.ms / 1000) / 1e6 : null;
+    setGauge("g-up", upMbps ?? 0);
+    setActive([], []);
+
+    // ---- Rules ----
+    const conn = navigator.connection;
+    if (edge) {
+      checks.push(check(L1, "Latency to Cloudflare", edge.p50 > 300 ? "fail" : edge.p50 > 150 ? "warn" : "ok", `${round(edge.p50)} ms (p95 ${round(edge.p95)})`,
+        "Your device → nearest Cloudflare data center. Nothing to do with the office.",
+        edge.p50 > 150 ? "Your own network is slow. Move closer to Wi-Fi, or switch Wi-Fi ↔ mobile data and re-run." : ""));
+      checks.push(check(L1, "Stability (jitter)", edge.jitter > 50 ? "fail" : edge.jitter > 25 ? "warn" : "ok", `${round(edge.jitter)} ms`,
+        "How much the delay varies between requests.", edge.jitter > 25 ? "Unstable connection: weak Wi-Fi, a busy network, or a moving mobile connection." : ""));
+      checks.push(check(L1, "Lost requests", edge.loss > 10 ? "fail" : edge.loss > 0 ? "warn" : "ok", `${round(edge.loss)}% of ${edge.n}`,
+        "Requests to Cloudflare that failed or timed out.", edge.loss > 0 ? "Losing requests usually means a weak signal or a congested network on your side." : ""));
+    } else {
+      checks.push(check(L1, "Cloudflare edge", "skip", "not available", "This page isn't served through Cloudflare (e.g. opened directly on the office Mac), so edge timing is skipped."));
+    }
+    if (conn) checks.push(check(L1, "Connection type (browser estimate)", "info", [conn.type, conn.effectiveType].filter(Boolean).join(" · ") || "unknown",
+      `Browser estimate: ${conn.downlink ?? "?"} Mbps, ${conn.rtt ?? "?"} ms. Not all browsers report this.`));
+    if (viaCF) {
+      checks.push(check(L2, "Data center", "info", trace.colo || "?", `Your IP ${trace.ip || "?"} · location ${trace.loc || "?"}. The airport code is the Cloudflare city serving you.`));
+      checks.push(check(L2, "Protocol", "info", `${trace.http || "?"} · ${trace.tls || "?"}`, "HTTP and TLS versions between you and Cloudflare."));
+      checks.push(check(L2, "WARP", "info", trace.warp || "?", "“on” means this device sends traffic through Cloudflare WARP (used for private access later in the lab)."));
+    }
+    const overhead = edge && app.p50 != null ? app.p50 - edge.p50 : null;
+    const fullSt = app.loss > 10 || app.p50 == null ? "fail" : app.p50 > 400 ? "warn" : "ok";
+    checks.push(check(L3, "Full path to the office", fullSt, app.p50 == null ? "no reply" : `${round(app.p50)} ms (p95 ${round(app.p95)})`,
+      "You → Cloudflare → tunnel → office app and back.", app.p50 == null ? "The office app isn't answering. Send the report to the admin." : ""));
+    const ovSt = overhead == null ? null : overhead > 250 ? "fail" : overhead > 120 ? "warn" : "ok";
+    if (overhead != null) checks.push(check(L3, "Delay added by the office side", ovSt, `${round(overhead)} ms`,
+      "Full path minus your connection to Cloudflare = tunnel + office network + app.",
+      overhead > 120 ? "The extra delay is on the office side. Send the report so the admin can run Office diagnostics." : ""));
+    checks.push(check(L3, "Office requests failing", app.loss > 10 ? "fail" : app.loss > 0 ? "warn" : "ok", `${round(app.loss)}% of ${app.n}`,
+      "Requests that reached Cloudflare but didn't get an answer from the office.", app.loss > 0 ? "Intermittent office-side failures: the app or tunnel may be restarting. Tell the admin." : ""));
+    checks.push(check(L3, "Download from office", dlMbps == null ? "fail" : dlMbps < 2 ? "warn" : "ok", dlMbps == null ? "failed" : `${dlMbps.toFixed(1)} Mbps`,
+      "Limited by the slower of your download and the office's upload.", dlMbps != null && dlMbps < 2 ? "Slow transfers: if your connection checks look fine, the office uplink is the bottleneck." : ""));
+    checks.push(check(L3, "Upload to office", upMbps == null ? "fail" : upMbps < 1 ? "warn" : "ok", upMbps == null ? "failed" : `${upMbps.toFixed(1)} Mbps`,
+      "Limited by the slower of your upload and the office's download."));
+    checks.push(check(L4, "Signed-in identity", who.email ? "ok" : viaCF ? "warn" : "info", who.email || "none",
+      who.email ? "Verified by Cloudflare Access before your request reached the office." : "No Access identity on this request.",
+      !who.email && viaCF ? "This page isn't protected by Cloudflare Access yet. The admin should add an Access policy." : ""));
+
+    // ---- Paint the path ----
+    const worst = (layer) => { const s = checks.filter(c => c.layer === layer).map(c => c.status); return s.includes("fail") ? "fail" : s.includes("warn") ? "warn" : "ok"; };
+    const mine = worst(L1), office = worst(L3);
+    setStatus(nodes[0], edge ? mine : null); setStatus(links[0], edge ? mine : null);
+    setStatus(nodes[1], viaCF ? "ok" : null);
+    setStatus(links[1], ovSt ?? fullSt); setStatus(nodes[2], office); setStatus(links[2], fullSt); setStatus(nodes[3], fullSt);
+    $("ms-2").textContent = overhead != null ? `+${round(overhead)} ms` : "";
+    $("ms-3").textContent = app.p50 != null ? `${round(app.p50)} ms total` : "no reply";
+    $("sub-you").textContent = conn?.type || (edge ? `jitter ${round(edge.jitter)} ms` : "");
+    $("sub-tun").textContent = app.loss ? `${round(app.loss)}% lost` : "";
+    $("sub-app").textContent = dlMbps != null ? `${dlMbps.toFixed(0)} Mbps` : "";
+
+    let v;
+    if (mine !== "ok") v = { status: mine, title: "The problem looks like your connection.",
+      steps: ["Switch Wi-Fi ↔ mobile data and run the check again.", "On Wi-Fi, move closer to the router.", "If the office hops are green, there's nothing the admin can fix for this."] };
+    else if (office !== "ok") v = { status: office, title: "Your connection is fine. The problem is on the office side.",
+      steps: ["Press “Copy report for admin” and send it.", "Try again in a few minutes: the office may be restarting."] };
+    else v = { status: "ok", title: "Everything looks healthy right now.",
+      steps: ["If it was slow a moment ago, the problem may come and go. Run the check again when it happens.", "Still stuck? Copy the report and send it to the admin anyway."] };
+    if (!who.email && viaCF) v.steps.push("Security note: this page isn't behind a login yet.");
+    $("verdict").replaceChildren(el("div", { class: `verdict ${v.status}` }, el("b", {}, v.title), el("ol", {}, ...v.steps.map(s => el("li", {}, s)))));
+
+    renderRows(); $("results").hidden = false;
+    if (who.email) $("who").textContent = `Signed in as ${who.email}`;
+    report = { time: new Date().toISOString(), verdict: v.title, ray: who.ray, colo: trace.colo, warp: trace.warp,
+      lines: checks.map(c => `[${c.status}] ${c.layer} / ${c.name}: ${c.value}`) };
+    $("copy").disabled = false;
+    setStep(5, "Done. Tap a hop in the diagram to see its checks.");
+  } catch (e) {
+    $("error").textContent = "The check failed: " + e.message; setActive([], []);
+  } finally { $("run").disabled = false; }
+}
+
+$("run").onclick = run;
+if (location.hash === "#run") run();   // auto-start, e.g. for a bookmarked check
+$("copy").onclick = async () => {
+  const text = [`Connection report ${report.time}`, `Verdict: ${report.verdict}`,
+    `Ray ID: ${report.ray || "?"} · data center: ${report.colo || "?"} · WARP: ${report.warp || "?"}`, ...report.lines].join("\n");
+  try { await navigator.clipboard.writeText(text); $("progress").textContent = "Report copied. Paste it into a message to the admin."; }
+  catch { $("progress").textContent = "Couldn't copy automatically. Select the results table and copy it instead."; }
+};
+</script>
+</body>
+</html>

@@ -133,11 +133,11 @@ text(2540, 480, "direct: refused", 24, "#fca5a5", 700, "middle", extra=' transfo
 cards = [
     (f'<tspan fill="#64748b">176</tspan><tspan fill="{MUTED}" dx="22">→</tspan><tspan fill="{USER}" dx="22">25 s</tspan>',
      "QUIC-block outage", "watchdog fails over to HTTP/2, −86 %", USER),
-    (f'<tspan fill="{ACCENT}">≤ 2 s</tspan>', "Exposure detected",
-     "bad Access policy caught by the guard", ACCENT),
+    (f'<tspan fill="{ACCENT}">1st</tspan><tspan fill="{MUTED}" dx="18">round</tspan>', "Bad policy flagged",
+     "guard checks as an attacker every 2 s", ACCENT),
     (f'<tspan fill="{CF}">0</tspan><tspan fill="{MUTED}" dx="18">/</tspan><tspan fill="{MUTED}" dx="18">14</tspan>', "Fail-open in fault injections",
      "every failure failed closed", CF),
-    (f'<tspan fill="{GOLD}">0</tspan>', "Watchdog false alarms", "network down ≠ QUIC blocked", GOLD),
+    (f'<tspan fill="{GOLD}">0</tspan>', "Watchdog false alarms", "in a network-down test", GOLD),
 ]
 for i, (big, title, sub, color) in enumerate(cards):
     x = 128 + i * 584
